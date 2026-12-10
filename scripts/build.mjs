@@ -1,0 +1,11 @@
+import {cp, mkdir, rm, access} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const dist=path.join(root,'dist');
+const files=['index.html','beispiele.html','systeme.html','impressum.html','datenschutz.html','404.html','robots.txt','sitemap.xml','_headers','_redirects','assets','img'];
+for(const file of files) await access(path.join(root,file));
+await rm(dist,{recursive:true,force:true});
+await mkdir(dist,{recursive:true});
+for(const file of files) await cp(path.join(root,file),path.join(dist,file),{recursive:true});
+console.log('Static site built in dist. No runtime dependencies.');

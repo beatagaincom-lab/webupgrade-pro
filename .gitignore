@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.netlify/
+.openai/
+*.log
+__pycache__/
+*.pyc
